@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MIDI Piano Visualizer</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="stage"></canvas>
+
+      <header id="hud">
+        <div id="brand">MIDI Piano Visualizer</div>
+        <div id="transport">
+          <button id="rec-button" title="Record what you play">
+            <span class="rec-dot"></span><span class="label">Record</span>
+          </button>
+          <button id="play-button" class="icon" title="Play recording" disabled></button>
+          <button id="stop-button" class="icon" title="Stop" disabled>
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+              <rect x="3.5" y="3.5" width="9" height="9" rx="1" fill="currentColor" />
+            </svg>
+          </button>
+          <span id="time-display">0:00.0</span>
+          <input id="seek" type="range" min="0" max="0" step="10" value="0" disabled title="Jump to a point in the recording" />
+          <select id="rate-select" title="Playback speed">
+            <option value="0.25">0.25×</option>
+            <option value="0.5">0.5×</option>
+            <option value="0.75">0.75×</option>
+            <option value="1" selected>1×</option>
+            <option value="1.25">1.25×</option>
+            <option value="1.5">1.5×</option>
+            <option value="2">2×</option>
+          </select>
+        </div>
+        <div id="device-panel">
+          <span id="status-dot" class="dot dot-off"></span>
+          <select id="device-select">
+            <option value="">No MIDI device found</option>
+          </select>
+          <button id="virtual-toggle" title="Play with your computer keyboard (A S D F ... row)">
+            Use Computer Keyboard
+          </button>
+        </div>
+      </header>
+
+      <button id="panel-open" class="hidden">Controls</button>
+      <aside id="panel">
+        <div id="panel-header">
+          <span>Controls<span id="save-status"></span></span>
+          <button id="panel-close" title="Hide controls">Hide</button>
+        </div>
+        <div id="panel-body">
+          <details open>
+            <summary>Recordings</summary>
+            <div class="row"><select id="take-select"></select></div>
+            <div id="take-info" class="take-info"></div>
+            <button id="delete-take" class="full-width" disabled>Delete recording</button>
+          </details>
+        </div>
+        <div id="panel-footer">
+          <button id="reset-button" title="Restore every setting to its default">Reset defaults</button>
+          <button id="panic-button" title="Clear stuck notes">Panic / Clear</button>
+        </div>
+      </aside>
+
+      <div id="toast"></div>
+      <div id="hint">Connect a MIDI keyboard via USB, or click "Use Computer Keyboard" to try it now.</div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+Salamander Grand Piano V3 by Alexander Holm
+Licensed under CC BY 3.0: https://creativecommons.org/licenses/by/3.0/
+Source: https://archive.org/details/SalamanderGrandPianoV3
+Files are the velocity-8 layer, renamed ("D#1v8.ogg" -> "Ds1.ogg").
+If you publish a video that uses this sound, credit "Salamander Grand Piano by Alexander Holm".
