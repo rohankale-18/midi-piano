@@ -9,6 +9,7 @@ import {
   StreamTarget,
   type StreamTargetChunk,
 } from "mediabunny";
+import { renderCaptured } from "../audio/capturedSound";
 import { renderPiano } from "../audio/pianoSynth";
 import { Player } from "../recording/player";
 import type { Settings } from "../settings";
@@ -22,6 +23,8 @@ export interface ExportJob {
   recording: Recording;
   settings: Settings;
   image: ImageBitmap | null;
+  /** The instrument's own recorded sound; null uses the built-in piano. */
+  captured: { buffer: AudioBuffer; positionMs: number } | null;
   canvas: HTMLCanvasElement;
   /** Width of the on-screen stage, so the video is framed like the preview. */
   stageWidth: number;
@@ -81,7 +84,11 @@ export async function exportVideo(job: ExportJob): Promise<ExportResult> {
     ? await getFirstEncodableAudioCodec(["aac", "opus"], { numberOfChannels: 2, sampleRate: 48000, bitrate: 192000 })
     : null;
   if (settings.videoSound && !audioCodec) throw new Error("This browser can't encode sound. Turn off \"Piano sound in video\" to export anyway.");
-  const audio = audioCodec ? await renderPiano(recording.notes, recording.pedal, leadMs, totalMs, settings.reverb / 100, signal) : null;
+  const audio = !audioCodec
+    ? null
+    : job.captured
+      ? await renderCaptured(job.captured.buffer, job.captured.positionMs, leadMs, totalMs)
+      : await renderPiano(recording.notes, recording.pedal, leadMs, totalMs, settings.reverb / 100, signal);
   signal.throwIfAborted();
 
   const buffer = job.writable ? null : new BufferTarget();

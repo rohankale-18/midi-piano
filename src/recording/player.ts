@@ -33,6 +33,11 @@ export class Player {
     return Math.max(0, this.time);
   }
 
+  /** Playhead including the lead-in, where it is negative. */
+  get playhead(): number {
+    return this.time;
+  }
+
   get duration(): number {
     return this.recording?.durationMs ?? 0;
   }

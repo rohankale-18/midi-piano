@@ -1,4 +1,4 @@
-import { exportVideo } from "../export/videoExporter";
+import { exportVideo, type ExportJob } from "../export/videoExporter";
 import { createVideoFile, readVideo } from "../export/videoStore";
 import type { Settings } from "../settings";
 import type { Recording, VideoInfo } from "../types";
@@ -22,7 +22,7 @@ function save(file: Blob, take: Recording): void {
 
 export interface VideoDialog {
   /** Renders, stores and downloads a take's video. Resolves to null if cancelled or failed. */
-  render(take: Recording): Promise<VideoInfo | null>;
+  render(take: Recording, captured: ExportJob["captured"]): Promise<VideoInfo | null>;
   watch(take: Recording): Promise<void>;
   download(take: Recording): Promise<void>;
   readonly busy: boolean;
@@ -86,7 +86,7 @@ export function setupVideoDialog(
     if (abort) ev.preventDefault();
   });
 
-  const render = async (take: Recording): Promise<VideoInfo | null> => {
+  const render = async (take: Recording, captured: ExportJob["captured"]): Promise<VideoInfo | null> => {
     if (abort) return null;
     abort = new AbortController();
     const canvas = document.createElement("canvas");
@@ -113,6 +113,7 @@ export function setupVideoDialog(
         recording: take,
         settings: { ...settings },
         image: settings.backgroundStyle === "image" ? getImage() : null,
+        captured,
         canvas,
         stageWidth: window.innerWidth,
         writable,
@@ -130,7 +131,8 @@ export function setupVideoDialog(
       if (!file) throw new Error("The finished video couldn't be read back from browser storage.");
       save(file, take);
       const size = `${result.width}×${result.height}, ${result.fps} fps, ${(file.size / 1e6).toFixed(1)} MB`;
-      show(take, file, `${size}. Saved to your downloads folder and kept with this take.`);
+      const sound = !result.sound ? "no sound" : captured ? "your keyboard's sound" : "built-in piano sound";
+      show(take, file, `${size}, ${sound}. Saved to your downloads folder and kept with this take.`);
       return { width: result.width, height: result.height, fps: result.fps, bytes: file.size };
     } catch (err) {
       await writable?.abort().catch(() => {});

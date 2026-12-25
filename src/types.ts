@@ -21,6 +21,12 @@ export interface RecordedNote {
   duration: number;
 }
 
+export interface AudioInfo {
+  /** Where the first note is in the audio, ms. */
+  offsetMs: number;
+  bytes: number;
+}
+
 export interface VideoInfo {
   width: number;
   height: number;
@@ -41,6 +47,8 @@ export interface Recording {
   notes: RecordedNote[];
   /** Sustain-pedal moves on the same timeline. Absent on takes made before pedal capture. */
   pedal?: PedalEvent[];
+  /** The instrument's own sound, if it was recorded; the audio itself is in storage. */
+  audio?: AudioInfo;
   /** Describes the last video made from this take; the file itself is in videoStore. */
   video?: VideoInfo;
 }

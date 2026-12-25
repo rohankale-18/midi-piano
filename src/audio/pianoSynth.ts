@@ -226,6 +226,11 @@ export class PianoSynth {
   private volume = 0.8;
   private reverb = 0.25;
 
+  /** Null until the first click or key press. */
+  get context(): AudioContext | null {
+    return this.ctx;
+  }
+
   /** Browsers only allow sound after a click or key press; call this from one. */
   unlock(): void {
     if (!this.ctx) {

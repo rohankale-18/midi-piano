@@ -54,3 +54,17 @@ export function saveBackgroundImage(image: Blob): Promise<void> {
 export function loadBackgroundImage(): Promise<Blob | undefined> {
   return run<Blob | undefined>("readonly", (store) => store.get(IMAGE_KEY), ASSETS);
 }
+
+const soundKey = (takeId: number) => `sound-${takeId}`;
+
+export function saveSound(takeId: number, sound: Blob): Promise<void> {
+  return run<void>("readwrite", (store) => store.put(sound, soundKey(takeId)), ASSETS);
+}
+
+export function loadSound(takeId: number): Promise<Blob | undefined> {
+  return run<Blob | undefined>("readonly", (store) => store.get(soundKey(takeId)), ASSETS);
+}
+
+export function deleteSound(takeId: number): Promise<void> {
+  return run<void>("readwrite", (store) => store.delete(soundKey(takeId)), ASSETS);
+}

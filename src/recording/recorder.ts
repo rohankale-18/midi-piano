@@ -29,16 +29,17 @@ export class Recorder {
     this.pedalMoves.push({ time: timestamp, down });
   }
 
-  /** Ends the take; keys still held are released at `now`. Leading silence is trimmed. */
-  stop(now: number): { notes: RecordedNote[]; pedal: PedalEvent[] } {
+  /** Ends the take; keys still held are released at `now`. Leading silence is trimmed; `startedAt` is when the first note really fell. */
+  stop(now: number): { notes: RecordedNote[]; pedal: PedalEvent[]; startedAt: number } {
     for (const note of [...this.open.keys()]) this.close(note, now);
     this.recording = false;
-    if (this.notes.length === 0) return { notes: [], pedal: [] };
+    if (this.notes.length === 0) return { notes: [], pedal: [], startedAt: now };
     const notes = [...this.notes].sort((a, b) => a.start - b.start);
     const offset = notes[0].start;
     return {
       notes: notes.map((n) => ({ ...n, start: n.start - offset })),
       pedal: this.pedalMoves.map((p) => ({ ...p, time: p.time - offset })),
+      startedAt: offset,
     };
   }
 

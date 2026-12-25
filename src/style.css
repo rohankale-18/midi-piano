@@ -558,3 +558,12 @@ button.primary:hover {
 #import-midi {
   margin-bottom: 8px;
 }
+
+#audio-level {
+  width: 100%;
+  height: 10px;
+}
+
+#audio-level[hidden] {
+  display: none;
+}

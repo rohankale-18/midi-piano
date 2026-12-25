@@ -75,6 +75,8 @@ export interface Settings {
   grain: number;
 
   liveSound: LiveSound;
+  useCaptured: boolean;
+  soundShift: number;
   playbackSound: boolean;
   volume: number;
   reverb: number;
@@ -168,6 +170,8 @@ export const DEFAULT_SETTINGS: Settings = {
   playbackRising: false,
 
   liveSound: "keyboard",
+  useCaptured: true,
+  soundShift: 0,
   playbackSound: true,
   volume: 80,
   reverb: 25,
@@ -190,6 +194,8 @@ export const NON_LOOK_KEYS = [
   "leadInSec",
   "playbackRising",
   "liveSound",
+  "useCaptured",
+  "soundShift",
   "playbackSound",
   "volume",
   "reverb",
@@ -302,19 +308,21 @@ export const CONTROL_SECTIONS: ControlSection[] = [
       { type: "select", key: "videoAspect", label: "Shape", options: ASPECT_OPTIONS },
       { type: "select", key: "videoQuality", label: "Resolution", options: QUALITY_OPTIONS },
       { type: "select", key: "videoFps", label: "Frame rate", options: FPS_OPTIONS },
-      { type: "toggle", key: "videoSound", label: "Piano sound in video" },
+      { type: "toggle", key: "videoSound", label: "Sound in video" },
       { type: "toggle", key: "playbackRising", label: "Rising notes (playback and video)" },
       { type: "range", key: "leadInSec", label: "Lead-in before first note", min: 0, max: 10, step: 0.5, unit: "s" },
     ],
   },
   {
     title: "Sound",
-    open: false,
+    open: true,
     controls: [
       { type: "select", key: "liveSound", label: "Piano sound while you play", options: LIVE_SOUND_OPTIONS },
-      { type: "toggle", key: "playbackSound", label: "Piano sound in playback" },
+      { type: "toggle", key: "playbackSound", label: "Sound in playback" },
+      { type: "toggle", key: "useCaptured", label: "Use recorded sound when a take has it" },
+      { type: "range", key: "soundShift", label: "Shift recorded sound", min: -300, max: 300, step: 5, unit: "ms" },
       { type: "range", key: "volume", label: "Volume", min: 0, max: 100, step: 1, unit: "%" },
-      { type: "range", key: "reverb", label: "Reverb", min: 0, max: 100, step: 1, unit: "%" },
+      { type: "range", key: "reverb", label: "Reverb (built-in piano)", min: 0, max: 100, step: 1, unit: "%" },
     ],
   },
   {

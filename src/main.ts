@@ -6,6 +6,7 @@ import { DEFAULT_SETTINGS, loadSettings, saveSettings } from "./settings";
 import { buildControlPanel } from "./ui/controlPanel";
 import { setupRecording } from "./ui/recordingUi";
 import { setupVideoDialog } from "./ui/videoDialog";
+import { setupCapture } from "./ui/captureUi";
 import { setupBackgroundImage, setupPresets } from "./ui/lookUi";
 import { PianoSynth } from "./audio/pianoSynth";
 import type { NoteOffEvent, NoteOnEvent } from "./types";
@@ -100,7 +101,8 @@ resetButton.addEventListener("click", () => {
   applyAll();
 });
 const videos = setupVideoDialog(visualizer, settings, backdrop.current, showToast);
-const recording = setupRecording({ visualizer, settings, synth, videos, showToast });
+const input = setupCapture(controls.section("Sound"), showToast);
+const recording = setupRecording({ visualizer, settings, synth, videos, input, showToast });
 
 panicButton.addEventListener("click", () => {
   recording.stopPlayback();
